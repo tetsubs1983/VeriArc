@@ -1,0 +1,237 @@
+<Window x:Class="VeriArc.Gui.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VeriArc の設定" Width="740" Height="720" MinWidth="620" MinHeight="520"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="CanResize"
+        Icon="pack://application:,,,/Assets/VeriArc.ico"
+        Background="{DynamicResource ApplicationBackgroundBrush}">
+    <Grid Margin="20,16,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="設定" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,10" />
+
+        <TabControl Grid.Row="1" x:Name="Tabs">
+            <!-- ===================== 解凍 ===================== -->
+            <TabItem Header="解凍">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,10,6,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="アーカイブをダブルクリックしたとき" Style="{StaticResource SectionTitle}" />
+                                    <ComboBox x:Name="DoubleClickBox" HorizontalAlignment="Right" MinWidth="230">
+                                        <ComboBoxItem Content="その場で解凍する (推奨)" />
+                                        <ComboBoxItem Content="中身を表示する" />
+                                    </ComboBox>
+                                </Grid>
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,8,0,0"
+                                           Text="Shift キーを押しながらダブルクリックすると、もう一方の動作になります。ダブルクリックで VeriArc が起動するようにするには「エクスプローラー連携」タブで関連付けを有効にしてください。" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="フォルダの作り方 (その場で解凍するとき)" Style="{StaticResource SectionTitle}" />
+                                    <ComboBox x:Name="ModeBox" HorizontalAlignment="Right" MinWidth="230">
+                                        <ComboBoxItem Content="自動判定 (推奨)" />
+                                        <ComboBoxItem Content="フォルダを作らない" />
+                                        <ComboBoxItem Content="常にアーカイブ名のフォルダを作る" />
+                                    </ComboBox>
+                                </Grid>
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,8,0,0"
+                                           Text="自動判定: 中身がフォルダ 1 つだけならそのまま置き、ファイルが散らばっている (複数のファイルを選んで圧縮しただけの) アーカイブは「アーカイブ名」のフォルダを作ってその中に解凍します。" />
+                                <CheckBox Content="中身がファイル 1 つだけのときはフォルダを作らない" Margin="0,10,0,0" IsChecked="{Binding SingleFileWithoutFolder}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="同じ名前のものが既にあるとき" Style="{StaticResource SectionTitle}" />
+                                    <ComboBox x:Name="ConflictBox" HorizontalAlignment="Right" MinWidth="230">
+                                        <ComboBoxItem Content="名前を変えて解凍 (推奨)" />
+                                        <ComboBoxItem Content="上書きする" />
+                                        <ComboBoxItem Content="解凍しない" />
+                                    </ComboBox>
+                                </Grid>
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,8,0,0"
+                                           Text="名前を変える場合は「写真 (2)」のように番号を付けます。既存のファイルには一切触れません。" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <CheckBox Content="エラーがあったら自動で修復を試みる (推奨)" FontWeight="SemiBold" IsChecked="{Binding AutoRepair}" />
+                                <TextBlock Style="{StaticResource Caption}" Margin="28,4,0,10"
+                                           Text="7-Zip エンジンで失敗したファイルを、別実装のエンジン (SharpCompress) で取り出し直します。ZIP は壊れた目次をファイルのヘッダーから作り直します。" />
+                                <CheckBox Content="修復できなかったファイルも、取り出せた部分だけ残す" IsChecked="{Binding KeepBrokenFiles}" />
+                                <TextBlock Style="{StaticResource Caption}" Margin="28,4,0,0"
+                                           Text="動画や画像など、一部が壊れていても使えることがあるファイル向けです。オフの場合、壊れたファイルは作りません (結果の画面に一覧が出ます)。" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <CheckBox Content="Mac が作る不要なファイル (__MACOSX フォルダ、.DS_Store) を解凍しない" IsChecked="{Binding SkipMacJunk}" />
+                                <CheckBox Content=".tar.gz などは、中の .tar まで続けて解凍する" Margin="0,8,0,0" IsChecked="{Binding ExtractInnerTar}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="解凍が終わったら" Style="{StaticResource SectionTitle}" />
+                                    <ComboBox x:Name="AfterBox" HorizontalAlignment="Right" MinWidth="230">
+                                        <ComboBoxItem Content="何もしない" />
+                                        <ComboBoxItem Content="解凍したものを選択して表示" />
+                                        <ComboBoxItem Content="解凍先のフォルダを開く" />
+                                    </ComboBox>
+                                </Grid>
+                                <CheckBox Content="問題なく終わったら進捗ウィンドウを自動で閉じる" Margin="0,10,0,0" IsChecked="{Binding CloseOnSuccess}" />
+                                <CheckBox Content="問題なく解凍できたら、アーカイブをごみ箱へ移す" Margin="0,8,0,0" IsChecked="{Binding RecycleArchiveAfterExtract}" />
+                                <TextBlock Style="{StaticResource Caption}" Margin="28,4,0,0"
+                                           Text="分割アーカイブはすべてのファイルを移します。ごみ箱から元に戻せます。修復した場合やエラーがあった場合は移しません。" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ===================== 圧縮 ===================== -->
+            <TabItem Header="圧縮">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,10,6,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,0,0,10"
+                                           Text="右クリックの「VeriArc で圧縮」は、ここで選んだ形式とレベルで、ダイアログを出さずにすぐ圧縮します (圧縮ダイアログの初期値にもなります)。" />
+                                <Grid>
+                                    <TextBlock Text="圧縮形式" Style="{StaticResource SectionTitle}" />
+                                    <ComboBox x:Name="FormatBox" HorizontalAlignment="Right" MinWidth="230">
+                                        <ComboBoxItem Content="ZIP (どの PC でも開ける)" Tag="zip" />
+                                        <ComboBoxItem Content="7z (高い圧縮率)" Tag="7z" />
+                                        <ComboBoxItem Content="tar (圧縮しない)" Tag="tar" />
+                                    </ComboBox>
+                                </Grid>
+                                <Grid Margin="0,10,0,0">
+                                    <TextBlock Text="圧縮レベル" Style="{StaticResource SectionTitle}" />
+                                    <ComboBox x:Name="LevelBox" HorizontalAlignment="Right" MinWidth="230">
+                                        <ComboBoxItem Content="無圧縮" Tag="0" />
+                                        <ComboBoxItem Content="最速" Tag="1" />
+                                        <ComboBoxItem Content="高速" Tag="3" />
+                                        <ComboBoxItem Content="標準" Tag="5" />
+                                        <ComboBoxItem Content="高圧縮" Tag="7" />
+                                        <ComboBoxItem Content="最高" Tag="9" />
+                                    </ComboBox>
+                                </Grid>
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,8,0,0"
+                                           Text="RAR 形式の作成は、RAR の圧縮方式が公開されていないため対応していません (解凍はできます)。ZIP のファイル名は UTF-8 で記録するので、他の OS でも文字化けしません。" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <CheckBox Content="作成後に全ファイルを展開して、元ファイルと一致するか検証する (推奨)" FontWeight="SemiBold" IsChecked="{Binding VerifyAfterCompress}" />
+                                <TextBlock Style="{StaticResource Caption}" Margin="28,4,0,0"
+                                           Text="圧縮中に読んだ元ファイルの CRC32 と、作成したアーカイブから展開したデータの CRC32 を全ファイルで照合します。合格するまでは一時ファイルに書き込み、本来の名前にはしません。" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <CheckBox Content="パスワードを付けるとき、ファイル名も暗号化する (7z)" IsChecked="{Binding EncryptNames}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ===================== エクスプローラー連携 ===================== -->
+            <TabItem Header="エクスプローラー連携">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,10,6,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <CheckBox x:Name="MenuCheck" Content="右クリックメニューに VeriArc を追加する" FontWeight="SemiBold" />
+                                <TextBlock x:Name="MenuStatus" Style="{StaticResource Caption}" Margin="28,4,0,0" />
+                                <CheckBox x:Name="CascadeCheck" Content="解凍の項目を「VeriArc で解凍」のサブメニューにまとめる" Margin="28,10,0,0" />
+                                <StackPanel Margin="28,12,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
+                                        <TextBlock Text="VeriArc で解凍 (アーカイブを右クリック)" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <TextBlock Style="{StaticResource Caption}" Margin="22,0,0,10"
+                                               Text="ここに解凍 (フォルダは自動判定) / アーカイブ名のフォルダに解凍 / ここに解凍 (フォルダを作らない) / 解凍先を指定... / テスト / VeriArc で開く" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock Text="&#xE7B8;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
+                                        <TextBlock Text="VeriArc で圧縮 (ファイル・フォルダを右クリック)" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <TextBlock Style="{StaticResource Caption}" Margin="22,0,0,0"
+                                               Text="選ぶだけで、「圧縮」タブで選んだ形式ですぐに圧縮します (サブメニューなし。メニューには「VeriArc で圧縮 (ZIP)」のように形式が表示されます)。複数選択すると 1 つのアーカイブにまとめます。形式やパスワードを指定したいときは VeriArc を開いて「圧縮...」を使ってください。" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <CheckBox x:Name="AssocCheck" Content="ダブルクリックで VeriArc を使う (関連付け)" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource Caption}" Margin="28,4,0,8"
+                                           Text="チェックした種類のアーカイブをダブルクリックすると、その場で解凍します (解凍タブで変更できます)。" />
+                                <WrapPanel x:Name="ExtPanel" Margin="28,0,0,0" IsEnabled="{Binding IsChecked, ElementName=AssocCheck}" />
+                                <CheckBox x:Name="MakeDefaultCheck" Margin="28,6,0,0" IsChecked="True" IsEnabled="{Binding IsChecked, ElementName=AssocCheck}"
+                                          Content="保存するときに VeriArc を既定のアプリにする (他のアプリから切り替える)" />
+                                <TextBlock Style="{StaticResource Caption}" Margin="56,2,0,0"
+                                           Text="WinRAR や Windows 標準の ZIP 機能などが既定になっている種類も、1 つずつ設定し直さずにまとめて VeriArc に切り替えます。" />
+                                <TextBlock x:Name="AssocStatus" Style="{StaticResource Caption}" Margin="28,10,0,0" />
+                                <StackPanel Orientation="Horizontal" Margin="28,8,0,0">
+                                    <Button x:Name="MakeDefaultButton" Padding="12,4" Margin="0,0,8,0" Click="MakeDefault_Click">今すぐ既定のアプリにする</Button>
+                                    <Button x:Name="DefaultAppsButton" Content="Windows の「既定のアプリ」を開く..." Padding="12,4" Click="DefaultApps_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="ご注意" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,4,0,0"
+                                           Text="・Windows 11 では右クリックメニューは「その他のオプションを確認」(または Shift + 右クリック) の中に表示されます。&#x0a;・登録は現在のユーザーだけに行われ、管理者権限は不要です。&#x0a;・既定のアプリにすると、Windows に記録されている他のアプリの選択 (例: .rar → WinRAR) を取り除き、VeriArc の登録が使われるようにします。元に戻すには、関連付けをオフにして保存するか、Windows の「既定のアプリ」で選び直してください。&#x0a;・VeriArc.exe を別の場所に移動した場合は、ここで一度オフ → オンにして登録し直してください。" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ===================== その他 ===================== -->
+            <TabItem Header="その他">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,10,6,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="バージョン情報" Style="{StaticResource SectionTitle}" />
+                                <TextBlock x:Name="AboutText" Style="{StaticResource Caption}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="使用しているライブラリ" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,4,0,0"
+                                           Text="7-Zip (7z.dll) Copyright (C) Igor Pavlov — GNU LGPL + unRAR ライセンスの制限 (RAR の解凍コードを RAR 圧縮ソフトの作成に使ってはならない)。&#x0a;SharpCompress — MIT ライセンス。" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <Button HorizontalAlignment="Left" Padding="14,6" Click="Reset_Click">既定に戻す</Button>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Padding="18,6" Margin="0,0,8,0" IsCancel="True">キャンセル</Button>
+                <Button Padding="22,6" Click="Save_Click" IsDefault="True" Style="{DynamicResource AccentButtonStyle}">保存</Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

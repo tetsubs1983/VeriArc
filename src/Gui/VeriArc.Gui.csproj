@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>VeriArc</AssemblyName>
+    <RootNamespace>VeriArc.Gui</RootNamespace>
+    <ApplicationIcon>Assets\VeriArc.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.3.0</Version>
+    <Product>VeriArc</Product>
+    <Description>エラーに強いアーカイバ</Description>
+    <!-- WPF の Fluent テーマ (Windows 11 風) は試験的APIのため警告を抑制 -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <TieredPGO>true</TieredPGO>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\VeriArc.Core.csproj" />
+    <Resource Include="Assets\VeriArc.ico" />
+    <Resource Include="Assets\VeriArc.png" />
+    <!-- 関連付けたアーカイブのアイコン (インストール時・登録時に書き出す) -->
+    <EmbeddedResource Include="Assets\VeriArcFile.ico" LogicalName="VeriArc.Gui.FileIcon" />
+  </ItemGroup>
+
+</Project>

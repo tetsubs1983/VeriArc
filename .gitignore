@@ -1,0 +1,11 @@
+# ビルド出力
+bin/
+obj/
+dist/
+release/
+*.user
+.vs/
+*.suo
+
+# テスト・スクリーンショット用のサンプル (tests\make-samples.ps1 で作り直せる)
+samples/

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>VeriArc</RootNamespace>
+    <Version>0.3.0</Version>
+    <!-- 7z.dll の COM インターフェースを使うため組み込み COM 相互運用を有効にする -->
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <!-- 7z.Libs の自動コピーは使わず、7z.dll を埋め込みリソースにして単一ファイル配布でも動くようにする -->
+    <NG7zLibsCopyToOutput>false</NG7zLibsCopyToOutput>
+    <NG7zLibsResolvePublish>false</NG7zLibsResolvePublish>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(Pkg7z_Libs)\bin\x64\7z.dll" LogicalName="VeriArc.7z.x64.dll" Visible="false" />
+    <EmbeddedResource Include="$(Pkg7z_Libs)\bin\License.txt" LogicalName="VeriArc.7z.License.txt" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="7z.Libs" Version="26.6.0" GeneratePathProperty="true" />
+    <PackageReference Include="SharpCompress" Version="0.50.8" />
+    <PackageReference Include="System.IO.Hashing" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

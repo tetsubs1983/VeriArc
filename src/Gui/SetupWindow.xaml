@@ -1,0 +1,94 @@
+<Window x:Class="VeriArc.Gui.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VeriArc セットアップ" Width="640" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Assets/VeriArc.ico"
+        Background="{DynamicResource ApplicationBackgroundBrush}">
+    <Grid Margin="24,20,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ヘッダー -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <Image Source="pack://application:,,,/Assets/VeriArc.png" Width="64" Height="64" Margin="0,0,16,0" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="HeadTitle" Text="VeriArc をインストール" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock x:Name="HeadSub" Style="{StaticResource Caption}" Margin="0,2,0,0"
+                           Text="エラーに強いアーカイバ — RAR / ZIP / 7z / tar ほか 60 種類以上を解凍" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- 1. オプション -->
+        <StackPanel x:Name="OptionsPage" Grid.Row="1">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="インストール先" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="DirBox" />
+                        <Button Grid.Column="1" Margin="8,0,0,0" Padding="14,5" Click="Browse_Click">参照...</Button>
+                    </Grid>
+                    <TextBlock x:Name="DirNote" Style="{StaticResource Caption}" Margin="0,6,0,0"
+                               Text="Program Files へのインストールでは、ファイルのコピーのときに 1 回だけ管理者の許可を求めます。右クリックメニュー・関連付け・ショートカットは、今ログインしているユーザーに登録します。" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <CheckBox x:Name="AssocCheck" IsChecked="True" FontWeight="SemiBold"
+                              Content="アーカイブをダブルクリックしたら VeriArc でその場に解凍する" />
+                    <TextBlock x:Name="ExtText" Style="{StaticResource Caption}" Margin="28,4,0,0" />
+                    <CheckBox x:Name="MakeDefaultCheck" IsChecked="True" Margin="28,8,0,0" IsEnabled="{Binding IsChecked, ElementName=AssocCheck}"
+                              Content="ほかのアプリ (WinRAR など) で開くように設定されている種類も VeriArc に切り替える" />
+                    <CheckBox x:Name="MenuCheck" IsChecked="True" Margin="0,12,0,0"
+                              Content="右クリックメニューに「VeriArc で解凍」「VeriArc で圧縮」を追加する" />
+                    <CheckBox x:Name="StartMenuCheck" IsChecked="True" Margin="0,12,0,0" Content="スタートメニューに追加する" />
+                    <CheckBox x:Name="DesktopCheck" Margin="0,8,0,0" Content="デスクトップにショートカットを作る" />
+                    <TextBlock Style="{StaticResource Caption}" Margin="0,10,0,0"
+                               Text="対象の種類やダブルクリックの動作は、インストール後に VeriArc の「設定」でいつでも変更できます。" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Padding="16,10">
+                <TextBlock Style="{StaticResource Caption}"
+                           Text="VeriArc は 7-Zip (7z.dll、GNU LGPL + unRAR ライセンス) と SharpCompress (MIT ライセンス) を使用しています。ライセンス文はインストール先に保存されます。" />
+            </Border>
+        </StackPanel>
+
+        <!-- 2. 進行中 / 3. 完了 -->
+        <StackPanel x:Name="ProgressPage" Grid.Row="1" Visibility="Collapsed">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="StateGlyph" Text="&#xE896;" Style="{StaticResource Glyph}" FontSize="18" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock x:Name="StateTitle" Text="インストールしています..." Style="{StaticResource SectionTitle}" />
+                    </StackPanel>
+                    <ProgressBar x:Name="Bar" Height="6" Margin="0,12,0,8" IsIndeterminate="True" />
+                    <TextBox x:Name="LogBox" IsReadOnly="True" Height="130" FontSize="12" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                    <CheckBox x:Name="LaunchCheck" Content="VeriArc を起動する" IsChecked="True" Margin="0,12,0,0" Visibility="Collapsed" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelButton" Padding="18,6" Margin="0,0,8,0" IsCancel="True" Click="Cancel_Click">キャンセル</Button>
+                <Button x:Name="InstallButton" Padding="24,6" IsDefault="True" Click="Install_Click" Style="{DynamicResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE896;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
+                        <TextBlock x:Name="InstallButtonText" Text="インストール" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="FinishButton" Padding="24,6" Click="Finish_Click" Visibility="Collapsed" Style="{DynamicResource AccentButtonStyle}">完了</Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
